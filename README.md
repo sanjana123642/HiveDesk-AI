@@ -1,4 +1,4 @@
-# HelpHive-Customer-Support-and-SaaS-Ticket-Triage-and-Draft-Reply-Automation
+# HiveDesk AI
 
 
 **Project:** HelpHive – Customer Support and SaaS: Ticket Triage and Draft Reply Automation  
