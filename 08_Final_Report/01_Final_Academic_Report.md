@@ -1,5 +1,8 @@
 # HelpHive — Ticket Triage and Draft Reply Automation (Case Study No. 88)
-**Academic Project Report | B.Tech CSE (2025–2029), Semester II — AI & Prompt Engineering**
+**Academic Project Report | B.Tech CSE (2025–2029), Semester 3
+Name - Sanjana Bashya
+Roll Number - 150096725113
+Cohort- Larry Page
 
 ---
 
