@@ -1,38 +1,44 @@
-# HiveDesk AI
+# HiveDesk — Customer Support Ticket Triage & Draft Reply Automation
 
+**Case Study No. 88:** HelpHive (Customer Support & SaaS · Hyderabad, India · 1,500 Tickets/Day)  
+**Program:** B.Tech CSE (2025–2029), Semester II — AI & Prompt Engineering  
 
-**Project:** HelpHive – Customer Support and SaaS: Ticket Triage and Draft Reply Automation  
-**Student Track:** B.Tech CSE (2025–2029), Semester II — AI & Prompt Engineering
-
----
-
-## 1. Complete Folder Map (Where Every File Belongs)
-
-| Folder | File(s) Inside | Purpose |
-| :--- | :--- | :--- |
-| `01_Problem_Canvas_and_Workflow` | `01_Problem_Canvas.md`, `02_Workflow_Design_and_Mermaid.md` | Complete problem canvas, manual vs. AI comparison, 1,500/day scaling math, 4-stage Mermaid flowchart. |
-| `02_Prompt_Library` | `01_Prompt_Engineering_Library.md`, `02_Prompt_Chaining_Contracts.md` | Versioned prompts `A–F` (`v1→v3`) using all 6 blocks + 6-step JSON input/output chaining contracts. |
-| `03_Source_Code_and_Automation` | `01_Google_Form_and_Sheet_Schema.md`, `02_Apps_Script_Code.gs`, `03_API_and_Trigger_Setup_Guide.md` | Exact Google Form fields, 18-col Sheet schema, copy-paste Apps Script (`Code.gs`), trigger & key setup. |
-| `04_Synthetic_Test_Dataset` | `01_HelpHive_Knowledge_Base.md`, `02_Synthetic_30_Tickets.json`, `03_Synthetic_30_Tickets.md` | Official fictional KB (`KB-01`–`KB-10`) + 30 fictional transcripts covering all categories & edge cases. |
-| `05_Validation_and_Benchmark_Results` | `01_Evaluation_Metrics_and_Audit_Template.md`, `02_10_Run_Reliability_Experiment.md`, `03_Manual_vs_Automated_Time_Experiment.md`, `04_Two_Improvement_Iterations.md`, `05_Error_Log_Template.md` | Formulas, 30-ticket audit table, 10-run consistency test, mandatory 10v10 stopwatch lab, 2 iterations, error log. |
-| `06_ChatGPT_vs_Gemini_Comparison` | `01_Tool_Comparison_ChatGPT_vs_Gemini.md` | Verified 2026 specs vs. pending experimental benchmark + executable comparison procedure. |
-| `07_Responsible_AI_Review` | `01_Responsible_AI_Review.md` | 9-part Responsible AI audit, HITL justification, and Conditional GO / NO-GO deployment verdict. |
-| `08_Final_Report` | `01_Final_Academic_Report.md` | Ready-to-submit 2–3 page academic report (also printable to PDF directly from the web app). |
-| `09_Four_Slide_Presentation` | `01_Four_Slide_Deck.md` | Exactly 4 slides with visual layout specs and beginner speaker notes. |
-| `10_Demo_and_Viva` | `01_Live_Demo_Script.md`, `02_Viva_Questions_and_Answers.md` | Live demo script (normal, retry, approve, reject, injection) + 28 viva Q&As. |
-| `11_README_and_Setup_Guide` | `01_README_and_Beginner_Setup_Guide.md` | This master index and beginner execution checklist. |
+> **Core Safety Principle (Human-in-the-Loop):** HiveDesk never sends customer replies automatically. Every AI-generated draft passes strict JSON/Knowledge-Base validation and waits for explicit human agent approval (`Approve`, `Reject`, or `Escalate`).
 
 ---
 
-## 2. How to Use This Project (Two Complementary Ways)
+## Key Features
 
-### Option A: Interactive Web Workbench (Right Here in AI Studio)
-1. **Live Triage Workbench:** Submit any fictional ticket (or click **Load Sample Ticket** from the 30-ticket dataset), watch the real server-side Gemini prompt chain run Step 1 → Step 5 with validation and max-1 retry, and then test **Approve & Log** or **Reject & Escalate** in the Human Queue.
-2. **30-Ticket & 10-Run Evaluation Lab:** Run live Gemini audits against `TKT-001`–`TKT-030` or execute the 10-run reliability experiment on `TKT-001` and export the measured results!
-3. **10 vs. 10 Stopwatch Lab:** Use the built-in Manual Stopwatch (Reading → Classifying → Drafting) and AI-Assisted Stopwatch (AI Time + Review Time) across the 10 benchmark tickets to generate your real time-saved table and bar chart.
-4. **Deliverables & ZIP Export:** Browse every folder `01`–`11`, print the 2–3 page Academic Report to PDF, step through the 4-Slide Presentation, or click **Download All 11 Folders (.zip)** for submission!
+### 1. Live Ticket Triage & Human Approval Workbench
+- **Real-Time Queue Metrics:** Displays live summary cards for Total Tickets, Pending Tickets, High Priority (`Critical` / `High`), and Awaiting Human Approval.
+- **Ticket Intake & Synthetic Loader:** Supports custom chat transcripts or one-click loading of all **30 synthetic test tickets** (`TKT-001` to `TKT-030`) across Web Chat, Email, and In-App Widget channels.
+- **6-Step AI Processing Timeline:** Tracks each ticket through Input Cleaning & ID Generation, Category & Urgency Classification, Entity Extraction, KB-Grounded Drafting, QA & Injection Gate, and the Human Approval Gate.
+- **AI Analysis & Validation Gate:** Outputs 7-class Category, color-coded Urgency (`Critical`, `High`, `Medium`, `Low`), extracted JSON entities, `KB-01`–`KB-10` policy citations, JSON Schema check (`PASS/FAIL`), QA Audit status, and bounded Retry Count (`0/1`).
+- **Interactive Reply Panel:** Includes a prominent *Not Sent – Requires Human Approval* banner, an editable draft response box, and functional **Copy**, **Regenerate**, **Approve**, **Reject**, and **Escalate to Specialist** actions with confirmation dialogs.
+- **Immutable Audit Log:** Records every AI execution, retry, approval, rejection reason, escalation, and reviewer timestamp.
 
-### Option B: Google Forms + Google Sheets + Apps Script (Low-Code Stack)
-1. Follow `03_Source_Code_and_Automation/03_API_and_Trigger_Setup_Guide.md` step-by-step.
-2. Paste `02_Apps_Script_Code.gs` into your Sheet's Apps Script editor and store your Gemini key via **HelpHive AI Triage → 1. Set Gemini API Key**.
-3. Submit tickets from your Google Form and approve/reject drafts directly inside Google Sheets.
+### 2. Safety, Grounding & Validation Guardrails
+- **Knowledge Base Grounding (`KB-01` to `KB-10`):** Prevents policy hallucinations by requiring citations to verified HelpHive rules and escalating out-of-KB requests (e.g., custom HIPAA/legal clauses).
+- **Prompt Injection Defense:** Isolates untrusted customer messages inside `<CUSTOMER_MESSAGE>` delimiters and auto-escalates override attempts (`TKT-028`, `TKT-029`).
+- **Bounded 1-Retry Loop:** Automatically attempts at most one schema-repair retry on malformed output before escalating to a human specialist.
+- **Secure Key Handling:** All Gemini API keys remain strictly server-side (`process.env.GEMINI_API_KEY` / Apps Script `PropertiesService`) and are never exposed in client UI code.
+
+### 3. Built-In Evaluation & Experiment Labs
+- **30-Ticket Scored Audit (`30-Ticket & 10-Run Lab`):** Batch-executes the 30-ticket edge-case suite with filterable status views (`All`, `Passed`, `Needs Review`, `Pending`), inline transcript/draft inspection, error notes, and **CSV / Markdown** export.
+- **10-Run Reliability Benchmark:** Runs `TKT-001` ten consecutive times to verify JSON validity, classification stability, KB citation consistency, and response latency.
+- **10-vs-10 Stopwatch Lab:** Times Manual handling (Read + Classify + Draft) versus AI-Assisted handling (AI Processing + Human Review), renders a live comparison bar chart, and projects daily agent-hours saved at 1,500 tickets/day.
+- **ChatGPT vs. Gemini Comparison (`12 Tickets`):** Runs Gemini live alongside copy-ready ChatGPT prompts and an automated JSON grader for side-by-side accuracy and latency comparison.
+- **Two Single-Variable Prompt Iterations:** Measures **Before vs. After** impact for Iteration 1 (Bug-vs-Technical tie-breaker + anti-tone-bias urgency rubric) and Iteration 2 (mandatory KB citations + Prompt E QA audit).
+
+### 4. Architecture, Google Workspace Automation & Academic Deliverables
+- **Canvas & Workflow Blueprint:** Includes the complete Problem Canvas, 4-stage workflow breakdown, 6-step prompt chain contracts, and an interactive/Mermaid flowchart.
+- **11-Folder Deliverables Explorer:** Browse, copy, or download all case study documentation, prompt library (`v1`–`v3`), Google Sheets schema, Google Apps Script (`Code.gs`), synthetic dataset, responsible AI review, viva scripts, and **Full Source Code (.zip)**.
+- **Academic Report & 4-Slide Presentation:** Built-in print/PDF-ready 2–3 page academic report, time-savings chart, and interactive 4-slide viva presentation deck with speaker notes.
+- **Workspace Utilities:** Global search across tickets, files, and views; live activity notifications; backend health status (`/api/health`); and customizable reviewer preferences.
+
+---
+
+## Technology Stack
+- **Frontend:** React 19, TypeScript, Tailwind CSS, Lucide Icons, JSZip
+- **Backend:** Node.js, Express, `@google/genai` SDK (`gemini-4-hydrogen` with `gemini-3.1-flash-lite` fallback)
+- **Low-Code Automation Deliverables:** Google Forms, Google Sheets, Google Apps Script (`Code.gs`)
